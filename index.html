@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Untuk Sayangku ❤️ | Surat Cinta Romantis</title>
+    <!-- Google Fonts untuk tampilan lebih manis -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon love -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* mencegah teks terpilih agar lebih rapi */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 60px 80px 80px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255,255,255,0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Bagian love click (Awal) */
+        .love-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 550px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            background: radial-gradient(circle at 30% 10%, rgba(255,220,220,0.5), rgba(255,180,180,0.3));
+        }
+
+        .love-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .heart-icon {
+            font-size: 100px;
+            color: #ff4d6d;
+            animation: heartbeat 1.2s infinite ease;
+            filter: drop-shadow(0 0 15px rgba(255,77,109,0.6));
+            transition: transform 0.2s;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); text-shadow: 0 0 20px #ff1a4f; }
+            100% { transform: scale(1); }
+        }
+
+        .love-screen p {
+            color: white;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 40px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Konten utama yang tersembunyi sampai love di-click */
+        .content {
+            display: none;
+            padding: 35px 28px;
+            background: rgba(255, 248, 245, 0.9);
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 50px 50px 40px 40px;
+            position: relative;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar cantik */
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content::-webkit-scrollbar-track {
+            background: #ffe0e0;
+            border-radius: 10px;
+        }
+        .content::-webkit-scrollbar-thumb {
+            background: #ff8a9f;
+            border-radius: 10px;
+        }
+
+        /* Teks surat */
+        .letter-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #3e2a2f;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .letter-text p {
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            text-align: right;
+            color: #e65c7b;
+            margin-top: 15px;
+            border-top: 2px dashed #ffb7c5;
+            padding-top: 20px;
+        }
+
+        .btn-love {
+            background: #ff85a1;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        /* Animasi bintang / berusngnyaa? Mungkin maksudnya "beruang" atau "bintang" + kupu-kupu */
+        /* Saya buat animasi beruang kecil (beruang lucu) dan kupu-kupu terbang */
+        .bear-animation {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 70px;
+            z-index: 20;
+            pointer-events: none;
+            animation: bearWiggle 4s infinite ease;
+        }
+
+        .bear-animation img {
+            width: 100%;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2));
+        }
+
+        @keyframes bearWiggle {
+            0% { transform: translateY(0px) rotate(0deg);}
+            50% { transform: translateY(-10px) rotate(3deg);}
+            100% { transform: translateY(0px) rotate(0deg);}
+        }
+
+        /* Kupu-kupu */
+        .butterfly {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 200;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+            animation: floatButterfly 14s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes floatButterfly {
+            0% {
+                transform: translateX(-50px) translateY(20vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1;}
+            90% { opacity: 1;}
+            100% {
+                transform: translateX(120vw) translateY(70vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Beruang versi kedua: animasi muncul lebih manis */
+        .floating-hearts {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-size: 35px;
+            pointer-events: none;
+            animation: bounceHeart 2s infinite;
+            z-index: 15;
+        }
+
+        @keyframes bounceHeart {
+            0%,100%{ transform: translateY(0);}
+            50%{ transform: translateY(-12px);}
+        }
+
+        /* canvas untuk partikel tambahan (opsional) */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 550px) {
+            .content {
+                padding: 25px 20px;
+            }
+            .letter-text {
+                font-size: 0.9rem;
+            }
+            .heart-icon {
+                font-size: 75px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Beruang animasi (gambar simple pakai emoji + font awesome biar lucu) -->
+<div class="bear-animation" id="bearElement">
+    <div style="text-align:center;">
+        🐻‍❄️🧸✨
+        <div style="background:#e9b57e; border-radius:40px; padding:5px; font-size:12px; color:white; font-weight:bold;">🤍 Bearku 🤍</div>
+    </div>
+</div>
+
+<div class="floating-hearts" id="floatingHeart">
+    ❤️🧸💕
+</div>
+
+<!-- Canvas untuk partikel berkilau / tambahan romantis -->
+<canvas id="romanceCanvas"></canvas>
+
+<div class="container" id="mainContainer">
+    <!-- Layar awal: klik love -->
+    <div id="loveScreen" class="love-screen">
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        <h2>Ketuk Hatiku 💖</h2>
+        <p>Klik untuk membaca surat cinta</p>
+    </div>
+
+    <!-- Konten surat (awalnya tersembunyi) -->
+    <div id="loveContent" class="content">
+        <div class="letter-text">
+            <p>🌙✨ <strong>Selamat malam dan selamat istirahat sayang</strong>,</p>
+            <p>Aku cuman mau kasih tau kamu, <strong>I'm very lucky to have you!</strong> Aku suka semua tentang kamu, aku suka banget kalo kamu marahin aku, aku suka kalo kamu ingetin aku buat makan, dan selalu semangatin aku dalam segala hal. Aku suka banget denger suara kamu yang selalu bikin aku tenang.</p>
+            <p>Pokoknya aku seneng semua tentang kamu sayangg, dan kamu gaperlu nanya lagi kalo aku sayangg apa ngga sama kamu, karena pasti jawabannya: <strong>yaaa, akuu sayangg bgttt samaa kamuu!</strong> Kamu orang yang aku butuhinn sebelum boboo dan bakal jadi orang yang aku butuhin setiapp harii.</p>
+            <p>Aku bener-bener sayang bangett sama kamu sayangg, aku gamau kehilangan kamu, aku gamau kamu pergi dari aku, aku gamau kamu hilang tanpa kabar, aku juga gamau kita lost contact.</p>
+            <p>💔 Maafin aku selalu buat masalah, maafin aku gara-gara aku kamu jadi suka bete. Tapi apapun masalahnya, jangan pergi yaa? Akuu tauu ko akuu salah, aku ngga bisa ngertiin kamuu, aku selalu berlebihann dan selalu overthinking sama kamu, karena ya aku ga pernah sesayang ini sama orang lain.</p>
+            <p>Aku minta maaf, dan jujur aku seneng bisaa ditemenin kamuu, dan aku jugaa bersyukur bisaa ketemuu cwe cantik, cwe baikk kayaa kamuu sayangg. Dan apa yang selalu kamu kasih sayang, tapi maaff aku selalu sebaliknya, bkn kamu selalu kecewa yaa??</p>
+            <p>Pokoknya aku minta maaf lagii Dann lagii sayangg sama kamu. Makasih udah selalu buat aku bahagia sayangg, dengan perhatian-perhatian yang kamu kasih, aku bener-bener beruntung ketemu kamu. Aku gamau kamu pergi dan aku bner-bener ga ikhlas kalo kamu pergi. Aku janji aku bakalan terus ada buat kamu sayangg.</p>
+            <p>🌹 Kalo kamu lagi ada masalah, cerita ke aku yaa sayangg?? Dan jangan pernah ngerasa kamu sendirian yaa?? Ada aku di sini yang bakalan dengerin keluh kesah kamu sayang.</p>
+            <p>💌 <strong>I love you</strong>, and you are always a favorite place in my heart. Don't ever feel like you're alone, okeyyy?? Don't feel lonely either, there's me, honey. <strong>I really love youu</strong>, I won't get bored to talk like that.</p>
+            <p>Good night babeee, sweet dreams, tomorrow is another day that I'll be loving u more. Thank you for being here, another day of u being in my life. <strong>ily</strong> 💖</p>
+            <div class="signature">
+                🫶 Dari aku yang selalu sayang kamu 🫶
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:15px;">
+            <i class="fas fa-heart" style="color:#ff4d6d; margin:0 5px;"></i> 
+            <i class="fas fa-heart" style="color:#ff4d6d; margin:0 5px;"></i>
+            <i class="fas fa-heart" style="color:#ff4d6d; margin:0 5px;"></i>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----------------------------- ANIMASI KUPU-KUPU & BERUANG DINAMIS ----------------------------
+    // Fungsi untuk membuat kupu-kupu terbang random
+    function createButterfly() {
+        const butterfly = document.createElement('div');
+        butterfly.classList.add('butterfly');
+        // Pilihan emoji kupu-kupu cantik
+        const butterflies = ['🦋', '🦋✨', '💖🦋', '🦋🌸'];
+        butterfly.innerHTML = butterflies[Math.floor(Math.random() * butterflies.length)];
+        const size = 25 + Math.random() * 20;
+        butterfly.style.fontSize = size + 'px';
+        butterfly.style.left = '-50px';
+        const topPos = Math.random() * 80 + 10; // % viewport
+        butterfly.style.top = topPos + '%';
+        const duration = 12 + Math.random() * 10;
+        butterfly.style.animationDuration = duration + 's';
+        butterfly.style.animationTimingFunction = 'ease-in-out';
+        document.body.appendChild(butterfly);
+        
+        // Hapus setelah animasi selesai
+        setTimeout(() => {
+            if(butterfly && butterfly.remove) butterfly.remove();
+        }, duration * 1000);
+    }
+
+    // Fungsi untuk memulai kupu-kupu periodik
+    let butterflyInterval;
+    function startButterflies() {
+        if(butterflyInterval) clearInterval(butterflyInterval);
+        // Spawn multiple kupu-kupu
+        for(let i=0;i<6;i++){
+            setTimeout(()=> createButterfly(), i*400);
+        }
+        butterflyInterval = setInterval(() => {
+            createButterfly();
+            if(Math.random() > 0.6) createButterfly(); // kadang 2
+        }, 3500);
+    }
+    
+    function stopButterflies() {
+        if(butterflyInterval) {
+            clearInterval(butterflyInterval);
+            butterflyInterval = null;
+        }
+        // Hapus semua kupu-kupu yang tersisa (optional, biar rapi)
+        const allButterflies = document.querySelectorAll('.butterfly');
+        allButterflies.forEach(bf => bf.remove());
+    }
+    
+    // Animasi canvas untuk efek bintang dan love partikel
+    const canvas = document.getElementById('romanceCanvas');
+    let ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationRunning = false;
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        if(animationRunning) drawParticles();
+    });
+    
+    class RomanticParticle {
+        constructor(x, y, type) {
+            this.x = x || Math.random() * canvas.width;
+            this.y = y || Math.random() * canvas.height;
+            this.type = type || (Math.random() > 0.7 ? 'heart' : 'star');
+            this.size = 5 + Math.random() * 12;
+            this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.4 + 0.2;
+            this.opacity = 0.5 + Math.random() * 0.5;
+            this.life = 1;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if(this.y > canvas.height + 30) this.y = -30;
+            if(this.x < -30) this.x = canvas.width + 20;
+            if(this.x > canvas.width+30) this.x = -30;
+            this.opacity -= 0.002;
+            if(this.opacity <= 0.1) {
+                this.respawn();
+            }
+        }
+        respawn() {
+            this.x = Math.random() * canvas.width;
+            this.y = -20;
+            this.opacity = 0.5 + Math.random() * 0.5;
+            this.type = Math.random() > 0.7 ? 'heart' : 'star';
+            this.size = 4 + Math.random() * 12;
+        }
+        draw(ctx) {
+            ctx.save();
+            ctx.globalAlpha = this.opacity;
+            if(this.type === 'heart') {
+                ctx.fillStyle = `rgba(255, 80, 120, ${this.opacity*0.9})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = "#ff3366";
+                ctx.font = `${this.size+5}px "Font Awesome 6 Free", "Segoe UI Emoji"`;
+                ctx.fillText("❤️", this.x, this.y);
+            } else {
+                ctx.fillStyle = `rgba(255, 215, 150, ${this.opacity})`;
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = "#ffcc88";
+                ctx.beginPath();
+                for(let i=0;i<5;i++) {
+                    let angle = i * (Math.PI*2/5) - Math.PI/2;
+                    let rad = this.size/2;
+                    let x1 = this.x + Math.cos(angle) * rad;
+                    let y1 = this.y + Math.sin(angle) * rad;
+                    if(i===0) ctx.moveTo(x1,y1);
+                    else ctx.lineTo(x1,y1);
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+    }
+    
+    function initParticles(count=45) {
+        particles = [];
+        for(let i=0;i<count;i++) {
+            particles.push(new RomanticParticle(Math.random()*canvas.width, Math.random()*canvas.height));
+        }
+    }
+    
+    function drawParticles() {
+        if(!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for(let p of particles) {
+            p.update();
+            p.draw(ctx);
+        }
+        if(animationRunning) requestAnimationFrame(drawParticles);
+    }
+    
+    function startCanvasAnimation() {
+        if(animationRunning) return;
+        resizeCanvas();
+        initParticles(60);
+        animationRunning = true;
+        drawParticles();
+    }
+    
+    function stopCanvasAnimation() {
+        animationRunning = false;
+        if(ctx) ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+    
+    // ------------------------ LOGIKA UTAMA : KLIK LOVE ------------------------
+    const loveScreen = document.getElementById('loveScreen');
+    const loveContent = document.getElementById('loveContent');
+    const bearDiv = document.getElementById('bearElement');
+    const floatingHeart = document.getElementById('floatingHeart');
+    
+    // event klik love
+    loveScreen.addEventListener('click', () => {
+        // sembunyikan layar love
+        loveScreen.style.display = 'none';
+        // tampilkan surat dengan animasi bagus
+        loveContent.style.display = 'block';
+        // Memulai semua animasi romantis: kupu-kupu, canvas partikel, beruang tambahan
+        startButterflies();
+        startCanvasAnimation();
+        
+        // Efek beruang lebih hidup: ubah teks & tambah animasi loncat
+        if(bearDiv) {
+            bearDiv.style.animation = 'bearWiggle 1.2s infinite ease';
+            bearDiv.innerHTML = `<div style="text-align:center;">🧸💘🐻<div style="background:#ff94a2; border-radius:40px; padding:5px; font-size:13px;">Sayang's Bear</div></div>`;
+        }
+        // buat floating heart makin semangat
+        if(floatingHeart) {
+            floatingHeart.style.animation = 'bounceHeart 0.8s infinite';
+            floatingHeart.innerHTML = '❤️🐻‍❄️❤️✨🐝';
+        }
+        
+        // tambahan efek suara? Tidak wajib, tapi bikin confetti hati kecil
+        for(let i=0;i<25;i++) {
+            setTimeout(() => {
+                let miniHeart = document.createElement('div');
+                miniHeart.innerHTML = '❤️';
+                miniHeart.style.position = 'fixed';
+                miniHeart.style.left = (Math.random() * window.innerWidth) + 'px';
+                miniHeart.style.top = (Math.random() * window.innerHeight) + 'px';
+                miniHeart.style.fontSize = (15+Math.random()*25)+'px';
+                miniHeart.style.opacity = '0.8';
+                miniHeart.style.pointerEvents = 'none';
+                miniHeart.style.zIndex = '999';
+                miniHeart.style.transition = 'transform 1s ease, opacity 1s';
+                document.body.appendChild(miniHeart);
+                setTimeout(() => {
+                    miniHeart.style.transform = 'translateY(-80px) scale(0.5)';
+                    miniHeart.style.opacity = '0';
+                    setTimeout(() => miniHeart.remove(), 1000);
+                }, 50);
+            }, i*80);
+        }
+        // Memunculkan teks tambahan kecil
+        const notif = document.createElement('div');
+        notif.innerText = '💗 Kamu telah membuka hati 💗';
+        notif.style.position = 'fixed';
+        notif.style.bottom = '30%';
+        notif.style.left = '50%';
+        notif.style.transform = 'translateX(-50%)';
+        notif.style.backgroundColor = '#ffb7c5';
+        notif.style.color = '#a12244';
+        notif.style.padding = '10px 24px';
+        notif.style.borderRadius = '50px';
+        notif.style.fontWeight = 'bold';
+        notif.style.zIndex = '1000';
+        notif.style.fontFamily = 'Quicksand';
+        notif.style.boxShadow = '0 8px 20px rgba(0,0,0,0.2)';
